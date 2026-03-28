@@ -1,0 +1,76 @@
+ 1926  ip a
+ 1927  nmcli connection show
+ 1928  nmcil connection show
+ 1929  nmcli connection show
+ 1930  nmcli connection modify "shatura_net_3120_5" ipv4.addresses 192.168.1.100/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8 ipv4.method manual
+ 1931  nmcli connection modify "Wi-Fi connection 1" connection.autoconnect yes
+ 1932  nmcli connection modify "shatura_net_3120_5" connection.autoconnect yes
+ 1933  nmcli connection down "shatura_net_3120_5"
+ 1934  nmcli connection up "shatura_net_3120_5"
+ 1935  ip a
+ 1936  ip route
+ 1937  cat /etc/resolv.conf
+ 1938  resolvectl status
+ 1939  sudo hostnamectl set-hostname mephi-2026.domain.local
+ 1940  hostname
+ 1941  sudo nano /etc/hosts
+ 1942  nmcli connection modify "shatura_net_3120_5" ipv4.ignore-auto-dns yes
+ 1943  nmcli connection modify "shatura_net_3120_5" ipv4.ignore-auto-routes yes
+ 1944  ip a
+ 1945  ip route
+ 1946  cat /etc/resolv.conf
+ 1947  hsotname
+ 1948  hostname
+ 1949  resolvectl dns
+ 1950  cat /etc/hosts
+ 1951  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+ 1952  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+ 1953  cat /tmp/network_check.txt
+ 1954  sudo apt update
+ 1955  sudo apt install nginx tcpdump libcap2-bin -y
+ 1956  nginx -v
+ 1957  tcpdump --version
+ 1958  getcap -v
+ 1959  apt download tcpdump
+ 1960  sudo dpkg -i tcpdump*.deb
+ 1961  tcpdump --version
+ 1962  which nginx
+ 1963  which tcpdump
+ 1964  which getcap
+ 1965  lsblk
+ 1966  sudo mkdir -p /data
+ 1967  sudo dd if=/dev/zero of=/data/mephi_disk.img bs=1M count=1024
+ 1968  sudo losetup -fP /data/mephi_disk.img
+ 1969  lsblk
+ 1970  sudo mkfs.ext4 -L MEPHI_DATA /dev/loop5
+ 1971  sudo mkdir -p /data/mephi-web
+ 1972  sudo nano /etc/fstab
+ 1973  sudo mount -a
+ 1974  systemctl daemon-reload
+ 1975  df -h | grep mephi-web
+ 1976  sudo systemctl enable nginx
+ 1977  sudo systemctl start nginx
+ 1978  sudo systemctl status nginx
+ 1979  sudo journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+ 1980  cat /tmp/nginx_recent_logs.txt
+ 1981  curl http://localhost
+ 1982  sudo journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+ 1983  cat /tmp/nginx_recent_logs.txt
+ 1984  sudo tail -n 20 /var/log/nginx/access.log > /tmp/nginx_recent_logs.txt
+ 1985  sudo tail -n 20 /var/log/nginx/error.log > /tmp/nginx_recent_logs.txt
+ 1986  cat /tmp/nginx_recent_logs.txt
+ 1987  sudo useradd -m -s /bin/bash mephi-admin
+ 1988  echo "mephi-admin:P@ssw0rd2026" | sudo chpasswd
+ 1989  sudo groupadd mephi-devs
+ 1990  sudo usermod -aG mephi-devs mephi-admin
+ 1991  sudo chown -R mephi-admin:mephi-devs /data/mephi-web
+ 1992  sudo chmod -R 2775 /data/mephi-web
+ 1993  ls -ld /data/mephi-web
+ 1994  sestatus
+ 1995  sudo apt install selinux-basics selinux-utils
+ 1996  sudo selinux-activate
+ 1997  sudo setenforce 1
+ 1998  history > ~/my_command_history.txt
+ 1999  sestatus
+ 2000  sudo setenforce 1
+ 2001  history > ~/project_history.txt
